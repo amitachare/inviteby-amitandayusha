@@ -1,0 +1,247 @@
+
+/* ---------- colour themes (data-theme on <html>) ---------- */
+:root,[data-theme="ivory"]{
+  --bg:#fbf7ee;--bg2:#f2eadb;--card:#fffdf8;--cover-a:#f6eedb;--cover-b:#ecdcb4;
+  --primary:#2b2b2f;--primary-mid:#4a4a50;--primary-deep:#18181a;
+  --hi:#c9a227;--hi-soft:#ecd88e;--gold:#b8902a;--gold-light:#e2c777;--gold-text:#765606;
+  --ink:#2c2c30;--muted:#58585e;--line:#e3d6b4;
+  --halad-a:#e0bb55;--halad-b:#b8902a;--halad-ink:#23232a;
+  --on-dark:#f3ecd8;--on-dark-head:#fbf3dc;--on-dark-soft:#d9d4c6;
+}
+[data-theme="maroon"]{
+  --bg:#fbf3e2;--bg2:#f3e6c9;--card:#fffaf0;--cover-a:#f7ecd2;--cover-b:#efd9a8;
+  --primary:#6b1428;--primary-mid:#8c2a40;--primary-deep:#430a19;
+  --hi:#dcb968;--hi-soft:#efdba5;--gold:#c9a85a;--gold-light:#e8d196;--gold-text:#765414;
+  --ink:#3b1d23;--muted:#694a50;--line:#e6d3a8;
+  --halad-a:#f0d899;--halad-b:#dcb968;--halad-ink:#5a1022;
+  --on-dark:#fbefd3;--on-dark-head:#fff3d6;--on-dark-soft:#ecd9d6;
+}
+[data-theme="blush"]{
+  --bg:#fffaf6;--bg2:#f9e9e5;--card:#fffdfb;--cover-a:#fdeeea;--cover-b:#f5d5d0;
+  --primary:#4a6650;--primary-mid:#6a8a70;--primary-deep:#324a38;
+  --hi:#eab5b0;--hi-soft:#f7d9d5;--gold:#bf8f82;--gold-light:#f0c9c3;--gold-text:#85483f;
+  --ink:#33403a;--muted:#5d6a62;--line:#efd5cf;
+  --halad-a:#f8d3cf;--halad-b:#eaa9a3;--halad-ink:#324a38;
+  --on-dark:#fdf3ee;--on-dark-head:#fff6f2;--on-dark-soft:#dfe9e0;
+}
+.secondary{color:var(--primary-deep)}
+.discover b{color:var(--primary-deep)}
+
+/* palette preview switcher (remove the .palette block in index.html once you pick one) */
+.palette{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #cfc8b8;border-radius:40px;padding:6px 8px 6px 14px;box-shadow:0 6px 22px rgba(0,0,0,.18);font:600 9px "DM Sans";letter-spacing:1.3px;color:#555}
+.palette button{border:1px solid #cfc8b8;background:#fff;color:#222;border-radius:30px;padding:8px 12px;font:600 10px "DM Sans";cursor:pointer;display:flex;align-items:center;gap:7px}
+.palette button[aria-pressed="true"]{background:#222;color:#fff;border-color:#222}
+.palette i{display:inline-flex}
+.palette i b{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.25);margin-left:-3px}
+.palette i b:first-child{margin-left:0}
+@media(max-width:620px){.palette{width:calc(100% - 20px);flex-wrap:wrap;justify-content:center;border-radius:18px;padding:8px;bottom:10px}.palette>span{width:100%;text-align:center}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
+
+/* top bar */
+.announcement{min-height:31px;background:var(--primary-deep);color:var(--hi-soft);display:flex;align-items:center;justify-content:center;gap:18px;font:10px "Lora";letter-spacing:1px;text-align:center;padding:4px 10px}
+.announcement span:first-child,.announcement span:last-child{color:var(--hi)}
+.nav{height:76px;padding:0 clamp(20px,6vw,92px);display:flex;align-items:center;justify-content:space-between;background:var(--bg);position:sticky;top:0;z-index:50;border-bottom:2px solid var(--hi)}
+.monogram{font:26px "Playfair Display";color:var(--primary);text-decoration:none;letter-spacing:-2px}
+.monogram span{font-size:15px;color:var(--gold);padding:0 2px}
+.nav nav{display:flex;gap:clamp(13px,2.7vw,36px)}
+.nav nav a{color:var(--primary-mid);text-decoration:none;text-transform:uppercase;letter-spacing:1.1px;font-size:10px;font-weight:600}
+.nav nav a:hover{color:var(--gold-text)}
+.nav-tools{display:flex;gap:7px}
+.sound{border:1px solid var(--gold);background:transparent;color:var(--primary);padding:9px 12px;font:600 10px "DM Sans";cursor:pointer}
+.sound:hover{background:var(--bg2)}
+.sound{display:flex;gap:7px;align-items:center}
+.sound[hidden]{display:none}
+
+/* cover */
+.cover{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;background:linear-gradient(160deg,var(--cover-a),var(--cover-b));position:relative;overflow:hidden}
+.cover-copy{padding:75px 5vw 65px 11vw;position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start}
+.cover-copy:before{content:"";position:absolute;top:36px;bottom:36px;left:5vw;width:2px;background:linear-gradient(transparent,var(--gold),transparent)}
+.ganesh-seal{width:58px;height:58px;border:1px solid var(--gold);border-radius:50%;display:grid;place-content:center;text-align:center;color:var(--primary);font:12px/1.2 "Lora";margin-bottom:24px;position:relative;background:var(--bg)}
+.ganesh-seal:after{content:"";position:absolute;inset:5px;border:1px solid var(--gold);border-radius:50%}
+.ganesh-seal b{font:18px "Lora"}
+.sacred{font:italic 12px "Playfair Display";letter-spacing:2px;color:var(--gold-text);margin:0 0 8px}
+.kul{font:13px "Lora";color:var(--primary-mid);margin:0 0 18px}
+.hairline{width:100%;max-width:330px;border-top:1px solid var(--gold);color:var(--gold-text);font-size:18px;position:relative;margin:8px 0 18px}
+.hairline span{position:absolute;top:-13px;left:50%;background:var(--cover-a);padding:0 9px}
+.intro{font:15px/1.8 "Lora";color:var(--ink);max-width:430px;margin:0 0 14px}
+.cover h1{font:clamp(58px,7.1vw,94px)/.95 "Playfair Display",serif;font-weight:500;letter-spacing:-3px;color:var(--primary);margin:13px 0 19px}
+.cover h1 span{display:block}
+.cover h1 i{display:block;font:italic 20px "Playfair Display";letter-spacing:1px;color:var(--gold-text);margin:7px 0 7px 7px}
+.full-names{font:11px/1.8 "Lora";letter-spacing:.4px;color:var(--primary-mid);max-width:410px}
+.date-lockup{display:flex;flex-direction:column;border-left:3px solid var(--primary);padding:4px 0 4px 16px;margin:25px 0 20px;color:var(--gold-text);gap:5px;font-size:10px;letter-spacing:2px;font-weight:600}
+.date-lockup strong{font:600 28px "Playfair Display";color:var(--primary);letter-spacing:1px}
+.date-lockup small{font:11px "DM Sans";color:var(--gold-text)}
+.discover{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--primary);font-size:9px;font-weight:700;letter-spacing:1.8px;margin-top:13px}
+.discover b{display:grid;place-items:center;border:1px solid var(--primary);border-radius:50%;width:29px;height:29px;color:var(--primary);font-size:16px;background:var(--hi)}
+.cover-art{background:radial-gradient(circle at 50% 40%,var(--primary-mid),var(--primary) 55%,var(--primary-deep));position:relative;display:grid;place-items:center;overflow:hidden;min-height:690px}
+.cover-art:before{content:"";position:absolute;inset:18px;border:1px solid var(--gold)}
+.cover-art:after{content:"";position:absolute;inset:28px;border:1px solid color-mix(in srgb,var(--gold-light) 35%,transparent)}
+.cover-art svg{width:min(100%,540px);height:auto;max-height:650px;position:relative;z-index:1}
+.art-caption{position:absolute;top:45px;z-index:2;color:var(--hi-soft);font-size:9px;letter-spacing:3px}
+.art-stamp{position:absolute;bottom:43px;z-index:2;color:var(--hi-soft);font:italic 16px "Playfair Display";letter-spacing:2px}
+
+/* shared */
+.section{padding:95px clamp(22px,9vw,140px)}
+.section-index{font-size:10px;letter-spacing:2px;color:var(--gold-text);font-weight:700}
+.section-index span{color:var(--muted);font-weight:500}
+.eyebrow{font-size:9px;font-weight:700;letter-spacing:2.2px;color:var(--gold-text)}
+.story-head h2,.moments-title h2,.ritual-head h2,.venue-copy h2{font:500 clamp(34px,4.3vw,52px)/1.13 "Playfair Display",serif;color:var(--primary);margin:15px 0}
+
+/* families */
+.story{background:var(--bg)}
+.story-head{max-width:650px;margin:35px auto 52px;text-align:center}
+.story-head>p:last-child,.moments-title>p{font:15px/1.8 "Lora";color:var(--muted)}
+.family-panels{max-width:920px;margin:auto;display:grid;grid-template-columns:1fr 80px 1fr;align-items:center}
+.family-panel{min-height:305px;border:1px solid var(--gold);background:var(--card);text-align:center;padding:27px 20px;position:relative}
+.family-panel:before{content:"";position:absolute;inset:7px;border:1px solid var(--line);pointer-events:none}
+.family-panel.groom{border-top:5px solid var(--hi)}
+.family-panel.bride{border-top:5px solid var(--primary)}
+.family-top{font-size:9px;letter-spacing:1.8px;color:var(--gold-text);font-weight:600}
+.family-top span{color:var(--gold);padding-left:7px}
+.family-initial{width:67px;height:67px;margin:22px auto 12px;border-radius:50%;background:var(--bg2);color:var(--primary);display:grid;place-items:center;font:28px "Lora";border:1px solid var(--gold)}
+.bride .family-initial{background:var(--bg2)}
+.family-panel p{font:12px "Lora";color:var(--gold-text)}
+.family-panel h3{font:500 24px "Playfair Display";color:var(--primary);margin:9px 0 16px}
+.parents{display:grid;gap:5px;font:14px "Lora";color:var(--ink)}
+.parents span:nth-child(2){color:var(--gold-text);font-size:11px}
+.family-join{text-align:center;color:var(--gold-text);font:italic 14px/1.8 "Playfair Display"}
+.hosted{text-align:center;margin:37px 0 0;display:grid;gap:8px;color:var(--gold-text);font-size:9px;letter-spacing:2px;font-weight:600}
+.hosted b{font:19px "Lora";color:var(--primary)}
+
+/* celebrations */
+.moments{background:var(--bg2)}
+.moments-title{display:flex;align-items:end;justify-content:space-between;gap:35px;margin:32px 0 43px}
+.moments-title h2{max-width:560px;margin-bottom:0}
+.moments-title>p{max-width:320px;margin:0 0 5px}
+.moment-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.moment-card{background:var(--card);border:1px solid var(--gold);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.moment-number{position:absolute;top:20px;left:22px;z-index:2;color:var(--gold-text);font-size:9px;letter-spacing:1.8px;font-weight:700}
+.moment-illustration{height:150px;display:grid;place-items:center;font-size:90px;position:relative;flex:none}
+.halad .moment-illustration{background:linear-gradient(135deg,var(--halad-a),var(--halad-b));color:var(--halad-ink)}
+.lagna .moment-illustration{background:linear-gradient(135deg,var(--primary-mid),var(--primary-deep));color:var(--hi)}
+.moment-illustration:after{content:"";position:absolute;inset:13px;border:1px solid var(--gold);opacity:.9}
+.lagna .moment-illustration:after{border-color:var(--gold-light)}
+.lagna .moment-number{color:var(--hi)}
+.side-tag{position:absolute;top:16px;right:22px;z-index:2;background:var(--primary);color:var(--hi-soft);font-size:9px;letter-spacing:1.4px;font-weight:700;padding:6px 10px}
+.halad.bride-side .side-tag{background:var(--primary-deep)}
+.moment-body{padding:28px 30px 30px;flex:1}
+.moment-body h3{font:500 29px "Playfair Display";color:var(--primary);margin:8px 0}
+.moment-body>p:not(.eyebrow){font:13px/1.8 "Lora";color:var(--muted);min-height:68px}
+.details{display:grid;grid-template-columns:105px 1fr;gap:10px;padding:19px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:19px 0}
+.details span{font-size:9px;letter-spacing:1.1px;color:var(--gold-text);font-weight:600}
+.details b{font:12px "Lora";color:var(--ink)}
+.dress{display:flex;gap:9px;align-items:flex-start;color:var(--gold-text);font:11px/1.7 "Lora"}
+.dress span:first-child{color:var(--gold)}
+.arrow-link{display:inline-block;margin-top:19px;text-decoration:none;color:var(--primary);border-bottom:2px solid var(--hi);font-size:9px;font-weight:700;letter-spacing:1.5px}
+.lagna{grid-column:1 / -1;flex-direction:row}
+.lagna .moment-illustration{height:auto;width:34%;min-height:320px}
+
+/* rituals */
+.rituals{position:relative;background:var(--primary);color:var(--on-dark);padding:82px clamp(22px,9vw,140px) 100px;overflow:hidden}
+.ritual-bg{position:absolute;inset:0;opacity:.09;background:repeating-linear-gradient(45deg,transparent 0 22px,var(--hi) 23px 24px,transparent 25px 47px)}
+.section-index.light{position:relative;color:var(--hi)}
+.section-index.light span{color:var(--on-dark-soft)}
+.ritual-head{position:relative;text-align:center;margin:35px auto 55px}
+.ritual-head .eyebrow{color:var(--hi-soft)}
+.ritual-head h2{color:var(--on-dark-head);max-width:650px;margin:13px auto}
+.ritual-track{position:relative;display:grid;grid-template-columns:repeat(3,1fr);max-width:970px;margin:auto}
+.ritual-track article{text-align:center;padding:0 30px;position:relative}
+.ritual-track article+article{border-left:1px solid color-mix(in srgb,var(--hi) 40%,transparent)}
+.ritual-no{font-size:9px;letter-spacing:2px;color:var(--hi)}
+.ritual-icon{font:34px "Lora";color:var(--hi);margin:18px 0}
+.ritual-track h3{font:500 25px "Playfair Display";color:var(--on-dark-head);margin:10px 0}
+.ritual-track p{font:12px/1.8 "Lora";color:var(--on-dark-soft)}
+
+/* venue */
+.venue{background:var(--bg)}
+.venue-layout{display:grid;grid-template-columns:1fr .85fr;gap:8vw;align-items:center;margin-top:38px}
+.venue-copy h2{max-width:540px}
+.venue-rule{width:55px;height:3px;background:var(--hi);margin:25px 0}
+.venue-copy h3{font:500 26px "Playfair Display";color:var(--primary);margin:0 0 5px}
+.venue-copy>p:not(.eyebrow){font:14px "Lora";color:var(--muted)}
+.venue-facts{display:flex;gap:48px;margin:30px 0}
+.venue-facts div{display:grid;gap:7px}
+.venue-facts span{font-size:9px;letter-spacing:1.5px;color:var(--gold-text);font-weight:600}
+.venue-facts b{font:20px "Playfair Display";color:var(--primary)}
+.venue-actions{display:flex;gap:11px;flex-wrap:wrap}
+.primary,.secondary{border:1px solid var(--primary);padding:14px 18px;font:700 9px "DM Sans";letter-spacing:1.1px;text-decoration:none;cursor:pointer;display:inline-block}
+.primary{background:var(--primary);color:var(--hi-soft)}
+.primary:hover{background:var(--primary-deep)}
+.secondary{background:var(--hi);color:var(--primary-deep);border-color:var(--gold)}
+.secondary:hover{background:var(--hi-soft)}
+.venue-copy small{display:block;margin-top:17px;max-width:420px;color:var(--muted);font:10px/1.7 "Lora"}
+.venue-visual{min-height:480px;background:var(--bg2);display:grid;place-items:center;position:relative;overflow:hidden}
+.venue-visual:before{content:"";position:absolute;inset:14px;border:1px solid var(--gold)}
+.venue-arch{height:390px;width:270px;border:2px solid var(--gold);border-radius:140px 140px 0 0;padding:12px 12px 0;position:relative;background:var(--bg);box-shadow:0 0 0 7px var(--bg2),0 0 0 8px var(--gold)}
+.venue-arch:before{content:"";position:absolute;inset:12px;border:1px solid var(--gold);border-radius:130px 130px 0 0}
+.arch-inner{height:100%;border-radius:125px 125px 0 0;background:linear-gradient(160deg,var(--primary-mid),var(--primary-deep));display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--hi-soft);position:relative;z-index:1}
+.arch-inner span{font:italic 14px "Playfair Display";margin-bottom:35px}
+.arch-inner b{font:88px "Playfair Display";font-weight:500;line-height:.9;color:var(--hi)}
+.arch-inner em{font:15px/1.6 "Lora";font-style:normal;text-align:center;margin:8px 0 18px}
+.arch-inner i{font:16px "Playfair Display";font-style:normal;letter-spacing:3px}
+.lamp{color:var(--hi);font-size:25px}
+.venue-side-note{position:absolute;bottom:24px;right:28px;font-size:8px;letter-spacing:2px;color:var(--primary-mid);font-weight:700}
+
+/* finale + footer */
+.finale{background:var(--primary);color:var(--on-dark);text-align:center;padding:75px 20px;border-top:6px solid var(--hi)}
+.finale-mark{font:48px "Playfair Display";color:var(--hi)}
+.finale-mark span{font-size:18px;color:var(--gold-light);padding:0 8px}
+.finale>p{font:13px "Lora";color:var(--on-dark-soft)}
+.finale h2{font:500 31px "Playfair Display";color:var(--hi-soft);margin:13px}
+.finale-line{font:italic 16px "Playfair Display";color:var(--hi);margin-top:28px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--primary-deep);color:var(--on-dark-soft);padding:19px clamp(20px,6vw,90px);font-size:9px;letter-spacing:1px}
+footer a{color:var(--hi);text-decoration:none;font-size:18px}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:850px){
+  .cover{grid-template-columns:1fr}
+  .cover-copy{padding:55px 10vw 55px 14vw}
+  .cover-art{min-height:480px}
+  .cover-art svg{max-height:460px}
+  .nav nav{gap:12px}
+  .nav nav a{font-size:8px}
+  .venue-layout{gap:35px}
+  .lagna .moment-illustration{width:28%}
+}
+@media(max-width:620px){
+  .announcement{font-size:8px;gap:8px}
+  .nav{height:63px;padding:0 15px}
+  .nav nav{display:none}
+  .monogram{font-size:23px}
+  .cover-copy{padding:48px 9vw 50px 13vw}
+  .cover h1{font-size:66px}
+  .cover-art{min-height:400px}
+  .cover-art svg{max-height:390px}
+  .art-caption{top:35px}
+  .section{padding:70px 20px}
+  .family-panels{grid-template-columns:1fr;gap:16px}
+  .family-join{font-size:12px;line-height:1.2}
+  .family-join br{display:none}
+  .family-panel{min-height:285px}
+  .moments-title{display:block}
+  .moments-title>p{margin-top:18px}
+  .moment-grid{grid-template-columns:1fr}
+  .lagna{flex-direction:column}
+  .lagna .moment-illustration{width:100%;min-height:150px;height:150px}
+  .moment-body{padding:24px 21px}
+  .side-tag{top:auto;bottom:auto;right:16px}
+  .ritual-track{grid-template-columns:1fr;gap:27px}
+  .ritual-track article{padding:0 10px}
+  .ritual-track article+article{border-left:0;border-top:1px solid color-mix(in srgb,var(--hi) 40%,transparent);padding-top:25px}
+  .ritual-icon{margin:10px 0}
+  .venue-layout{grid-template-columns:1fr}
+  .venue-visual{min-height:440px}
+  .venue-arch{height:360px;width:245px}
+  .venue-facts{gap:35px}
+  footer{flex-wrap:wrap;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+
+.ganesh-seal b,.ritual-icon{font-family:"Noto Serif Devanagari","Playfair Display",serif}
