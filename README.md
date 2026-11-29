@@ -1,31 +1,42 @@
-# Amit & Ayusha — The Wedding Chronicle
+# Amit & Ayusha — Wedding Invitation
 
-English-only wedding invitation site with three colour palettes:
-- `ivory` — Ivory, deep gold, dark charcoal
-- `maroon` — Maroon, cream, soft gold
-- `blush` — Blush, sage green, warm white
+A responsive, interactive wedding invitation inspired by the supplied reference website. The project is plain HTML, CSS and JavaScript and can be hosted on GitHub Pages or Vercel.
 
-## Choose a palette
-The page ships with a "Preview palette" bar at the bottom so you can compare them.
-To lock one in for guests:
-1. In `index.html`, set `data-theme="..."` on the `<html>` tag (`ivory`, `maroon` or `blush`).
-2. Delete the `<div class="palette">…</div>` block near the end of `index.html`.
+## Files
+- `index.html` — page structure and invitation copy
+- `style.css` — visual styling and responsive layouts
+- `script.js` — customisation data and interactions
 
-## Contents
-- Cover, family panels, two Halad events (Groom's side and Bride's side), the wedding, rituals and venue
-- Map link and "Add to calendar" (Google Calendar) link
-- No RSVP section
+## Customise your details
+Open `script.js` and edit the `INVITE` object at the top.
 
-## Run locally
-Open `index.html` in a browser or serve this folder with VS Code Live Server.
+```js
+const INVITE = {
+  weddingDate: "2027-02-14", // YYYY-MM-DD
+  weddingTime: "11:30 AM",
+  venueName: "Your venue",
+  venueAddress: "Full address, city, PIN",
+  mapsQuery: "Your venue, city",
+  groomHaladDate: "Friday, 12 February 2027 · 10:00 AM",
+  groomHaladVenue: "Groom family residence",
+  brideHaladDate: "Saturday, 13 February 2027 · 10:00 AM",
+  brideHaladVenue: "Bride family residence",
+  weddingVenue: "Your wedding venue"
+};
+```
 
-## Add music (optional)
-Place a properly licensed soft instrumental MP3 at `assets/soft-shehnai.mp3`. Until it exists, the Sound button stays hidden.
+Leave values blank until confirmed. The date, countdown, calendar link and venue directions update automatically when configured.
 
-## Verify before sharing
-1. Add the date, time and venue for both Halad events — search `index.html` for "To be announced".
-2. Confirm the exact address and Google Maps pin for Madhav Banquet Hall (the link currently searches by name).
-3. Confirm the calendar end time (2:30 PM IST) in the "Add to calendar" link.
+## Add your photos
+1. Put your images in an `images` folder in the project.
+2. Add image paths to `galleryPhotos`, e.g. `["images/photo-1.jpg", "images/photo-2.jpg"]`.
+3. The album cycles through the `galleryCaptions` list. For the Then & Now section, replace the two `.compare-placeholder` blocks in `index.html` with your own image elements or set their backgrounds in `style.css`.
 
 ## Publish
-Upload this folder to your GitHub repository and enable GitHub Pages: Settings → Pages → Deploy from a branch → `main` → `/(root)`.
+- **GitHub Pages:** upload the project files to the repository root, then open Settings → Pages and deploy from the `main` branch / root folder.
+- **Vercel:** import the GitHub repository; no build command is required and the output directory is `.`.
+
+## Notes
+- The design is a close, original recreation of the reference's section sequence and interaction concepts, not a copy of its proprietary source code or original photographs.
+- Wedding date, time, venue, Halad dates and Halad venues are intentionally left as editable placeholders because those details have not yet been confirmed for this wedding.
+- No RSVP section is included.
