@@ -1,42 +1,41 @@
-# Amit & Ayusha — Wedding Invitation
+# Amit & Ayusha — Wedding Invitation Website
 
-A responsive, interactive wedding invitation inspired by the supplied reference website. The project is plain HTML, CSS and JavaScript and can be hosted on GitHub Pages or Vercel.
+This is a responsive, bilingual wedding invitation website inspired by the supplied screen recording.
 
-## Files
-- `index.html` — page structure and invitation copy
-- `style.css` — visual styling and responsive layouts
-- `script.js` — customisation data and interactions
+## Included interactions
+- Opening invitation/envelope transition
+- English / Marathi text toggle
+- Gold scratch-to-reveal date card
+- Live countdown
+- Google Calendar link
+- Draggable then/now comparison
+- Five-page photo album with next/previous controls
+- Halad events for both Groom and Bride sides
+- Lagna ceremony details including Antarpat, Mangalashtaka and Saptapadi
+- Venue/map link
+- No RSVP section
 
-## Customise your details
-Open `script.js` and edit the `INVITE` object at the top.
+## Important: add your own photographs
+The reference recording contains another couple's photographs. They have intentionally NOT been reused. Replace the `.photo-placeholder` blocks with your own photos.
 
-```js
-const INVITE = {
-  weddingDate: "2027-02-14", // YYYY-MM-DD
-  weddingTime: "11:30 AM",
-  venueName: "Your venue",
-  venueAddress: "Full address, city, PIN",
-  mapsQuery: "Your venue, city",
-  groomHaladDate: "Friday, 12 February 2027 · 10:00 AM",
-  groomHaladVenue: "Groom family residence",
-  brideHaladDate: "Saturday, 13 February 2027 · 10:00 AM",
-  brideHaladVenue: "Bride family residence",
-  weddingVenue: "Your wedding venue"
-};
+For example:
+```html
+<div class="photo-placeholder">
+  <img src="assets/amit-ayusha-hero.jpg" alt="Amit and Ayusha">
+</div>
+```
+Add this CSS:
+```css
+.photo-placeholder img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
 ```
 
-Leave values blank until confirmed. The date, countdown, calendar link and venue directions update automatically when configured.
+## Update the real wedding date, muhurta, and venues
+Open `script.js` and edit the `WEDDING` object at the top. Replace:
+- `date` with the actual wedding date/time in ISO format
+- `dateLabel`, `revealedDate`, and `year`
+- `calendarLocation` and `mapUrl`
 
-## Add your photos
-1. Put your images in an `images` folder in the project.
-2. Add image paths to `galleryPhotos`, e.g. `["images/photo-1.jpg", "images/photo-2.jpg"]`.
-3. The album cycles through the `galleryCaptions` list. For the Then & Now section, replace the two `.compare-placeholder` blocks in `index.html` with your own image elements or set their backgrounds in `style.css`.
+Then edit the three event cards in `index.html` to add exact Halad dates/times/venues and the Lagna muhurta and venue.
 
-## Publish
-- **GitHub Pages:** upload the project files to the repository root, then open Settings → Pages and deploy from the `main` branch / root folder.
-- **Vercel:** import the GitHub repository; no build command is required and the output directory is `.`.
-
-## Notes
-- The design is a close, original recreation of the reference's section sequence and interaction concepts, not a copy of its proprietary source code or original photographs.
-- Wedding date, time, venue, Halad dates and Halad venues are intentionally left as editable placeholders because those details have not yet been confirmed for this wedding.
-- No RSVP section is included.
+## Preview
+Open `index.html` in a browser. For GitHub Pages, upload all files and enable Pages from the repository settings.

@@ -1,143 +1,169 @@
-/*
-  CUSTOMISE YOUR INVITATION HERE.
-  Dates use YYYY-MM-DD. Leave a value blank until confirmed.
-  Replace photo placeholder panels with your own image URLs if desired.
-*/
-const INVITE = {
+// Wedding details are intentionally kept in one place for easy editing.
+const WEDDING = {
   couple: "Amit & Ayusha",
-  weddingDate: "",       // e.g. "2027-02-14"
-  weddingTime: "",       // e.g. "11:30 AM"
-  venueName: "",
-  venueAddress: "",
-  mapsQuery: "",
-  groomHaladDate: "",
-  groomHaladVenue: "",
-  brideHaladDate: "",
-  brideHaladVenue: "",
-  weddingVenue: "",
-  galleryCaptions: [
-    "he still looks at her like this",
-    "even the streetlights were jealous",
-    "her laugh, his favourite sound",
-    "forehead to forehead, always",
-    "warm hands, warmer hearts",
-    "and the sun stood still"
-  ],
-  galleryPhotos: [] // Optional image URLs, in the same order as captions
+  date: "", // Add the confirmed wedding date/time in ISO format
+  dateLabel: "Wedding date to be announced",
+  revealedDate: "Coming soon",
+  year: "—",
+  calendarTitle: "Amit & Ayusha — Wedding",
+  calendarLocation: "Wedding venue to be announced",
+  mapUrl: "https://maps.google.com"
 };
 
-const $ = (id) => document.getElementById(id);
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+
+// Decorative hanging photo medallions, matching the reference's side garlands.
+["#leftGarland", "#rightGarland"].forEach(sel => {
+  const host = $(sel);
+  for (let i = 0; i < 7; i++) {
+    const medallion = document.createElement("span");
+    medallion.style.animationDelay = `${i * 0.15}s`;
+    host.appendChild(medallion);
+  }
+});
+
+// Opening envelope.
+$("#openInvitation").addEventListener("click", () => {
+  $("#opening").classList.add("opened");
+  setTimeout(() => $("#hero").scrollIntoView({behavior:"smooth"}), 500);
+});
+
+// Language toggle: all marked copy switches without changing the design.
 let language = "en";
-let envelopeOpened = false;
-let photoIndex = 0;
-
-function setText(id, value, fallback) { const el=$(id); if(el) el.textContent = value || fallback; }
-function formatDate(dateString, options={weekday:"long",day:"numeric",month:"long",year:"numeric"}) {
-  if(!dateString) return "";
-  const d = new Date(dateString+"T12:00:00");
-  return new Intl.DateTimeFormat("en-IN",options).format(d);
-}
-function setupDetails() {
-  const date = INVITE.weddingDate;
-  setText("dateDay", date ? formatDate(date,{weekday:"long"}).toUpperCase() : "YOUR WEDDING DATE");
-  setText("dateFull", date ? formatDate(date) : "Add your wedding date");
-  setText("dateTime", INVITE.weddingTime || "Muhurta time to be announced");
-  setText("eventDate", date ? formatDate(date).toUpperCase() : "WEDDING DATE TO BE ANNOUNCED");
-  setText("weddingDateMeta", INVITE.weddingTime || "Muhurta to be announced");
-  setText("weddingVenueMeta", INVITE.weddingVenue || "Venue to be announced");
-  setText("groomHaladDate", INVITE.groomHaladDate || "Date to be announced");
-  setText("groomHaladVenue", INVITE.groomHaladVenue || "Venue to be announced");
-  setText("brideHaladDate", INVITE.brideHaladDate || "Date to be announced");
-  setText("brideHaladVenue", INVITE.brideHaladVenue || "Venue to be announced");
-  setText("venueName", INVITE.venueName || "Venue name to be announced");
-  setText("venueAddress", INVITE.venueAddress || "Add your wedding venue address in script.js");
-  setText("footerDate", date ? `${formatDate(date).toUpperCase()} · AMIT & AYUSHA` : "AMIT & AYUSHA · WITH LOVE");
-  const q = encodeURIComponent(INVITE.mapsQuery || INVITE.venueAddress || INVITE.venueName || "wedding venue");
-  $("mapsLink").href = `https://www.google.com/maps/search/?api=1&query=${q}`;
-  $("directionsLink").href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
-  if(date) {
-    const start = new Date(date+"T10:00:00");
-    const end = new Date(start.getTime()+4*60*60*1000);
-    const fmt = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
-    $("calendarLink").href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Amit & Ayusha — Wedding")}&dates=${fmt(start)}/${fmt(end)}&details=${encodeURIComponent("Join us to celebrate the wedding of Amit & Ayusha.")}&location=${q}`;
-  } else {
-    $("calendarLink").addEventListener("click", e => { e.preventDefault(); alert("Add your wedding date in script.js to enable the calendar link."); }, {once:true});
-  }
-}
-
-function openInvite() {
-  if(envelopeOpened) { document.querySelector("#hero").scrollIntoView({behavior:"smooth"}); return; }
-  envelopeOpened = true;
-  $("envelope").classList.add("open");
-  $("enterButton").classList.add("visible");
-  $("tapHint").style.opacity = "0";
-  setTimeout(()=>document.querySelector("#hero").scrollIntoView({behavior:"smooth"}),1100);
-}
-$("envelope").addEventListener("click", openInvite);
-$("envelope").addEventListener("keydown", e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openInvite();}});
-$("enterButton").addEventListener("click", openInvite);
-
-// Gold scratch-to-reveal effect
-(function scratchCard(){
-  const canvas=$("scratchCanvas"), ctx=canvas.getContext("2d");
-  function draw(){
-    const rect=canvas.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
-    canvas.width=rect.width*dpr; canvas.height=rect.height*dpr; ctx.scale(dpr,dpr);
-    const g=ctx.createLinearGradient(0,0,rect.width,rect.height);
-    g.addColorStop(0,"#b28b50");g.addColorStop(.35,"#e6d2a5");g.addColorStop(.62,"#c29b5e");g.addColorStop(1,"#8d6b3e");
-    ctx.fillStyle=g;ctx.fillRect(0,0,rect.width,rect.height);
-    ctx.strokeStyle="#f6e6c2";ctx.lineWidth=1;
-    for(let x=-rect.height;x<rect.width;x+=18){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+rect.height,rect.height);ctx.stroke();}
-    ctx.fillStyle="#725735";ctx.font="10px DM Sans";ctx.textAlign="center";ctx.fillText("✦  SCRATCH HERE  ✦",rect.width/2,rect.height/2);
-  }
-  let drawing=false;
-  function point(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
-  canvas.addEventListener("pointerdown",e=>{drawing=true;canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener("pointermove",e=>{if(!drawing)return;const p=point(e);ctx.globalCompositeOperation="destination-out";ctx.beginPath();ctx.arc(p.x,p.y,22,0,Math.PI*2);ctx.fill();});
-  ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>canvas.addEventListener(ev,()=>drawing=false));
-  draw();window.addEventListener("resize",draw);
-})();
-
-function countdown(){
-  if(!INVITE.weddingDate){["days","hours","minutes","seconds"].forEach(id=>setText(id,"00"));return;}
-  const target=new Date(INVITE.weddingDate+"T"+(INVITE.weddingTime?to24(INVITE.weddingTime):"10:00")+":00").getTime();
-  let diff=Math.max(0,target-Date.now());
-  const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
-  ["days","hours","minutes","seconds"].forEach((id,i)=>setText(id,String(vals[i]).padStart(2,"0")));
-}
-function to24(t){const m=t.match(/(\d{1,2}):?(\d{2})?\s*(AM|PM)/i);if(!m)return"10:00";let h=+m[1],min=+(m[2]||0);if(m[3].toUpperCase()==="PM"&&h<12)h+=12;if(m[3].toUpperCase()==="AM"&&h===12)h=0;return`${String(h).padStart(2,"0")}:${String(min).padStart(2,"0")}`;}
-setupDetails();countdown();setInterval(countdown,1000);
-
-// Then & Now slider
-$("compareRange").addEventListener("input",e=>{
-  const v=e.target.value;
-  $("compareAfter").style.clipPath=`inset(0 0 0 ${v}%)`;
-  $("compareLine").style.left=v+"%";
-});
-
-// Album pages
-function renderPhoto(){
-  const caption=INVITE.galleryCaptions[photoIndex%INVITE.galleryCaptions.length];
-  $("modalCount").textContent=`${String(photoIndex+1).padStart(2,"0")} / ${String(INVITE.galleryCaptions.length).padStart(2,"0")}`;
-  $("photoCaption").textContent=caption;
-  const url=INVITE.galleryPhotos[photoIndex];
-  const ph=$("photoPlaceholder");
-  if(url){ph.style.background=`center/cover no-repeat url("${url}")`;ph.textContent="";}
-  else{ph.style.background="linear-gradient(135deg,#c8b89d,#e8ddc9,#9b876b)";ph.textContent="ADD YOUR PHOTO";}
-}
-$("openAlbum").addEventListener("click",()=>{$("albumModal").classList.add("show");$("albumModal").setAttribute("aria-hidden","false");$("albumCover").classList.add("opened");renderPhoto();});
-function closeAlbum(){$("albumModal").classList.remove("show");$("albumModal").setAttribute("aria-hidden","true");$("albumCover").classList.remove("opened");}
-$("closeAlbum").addEventListener("click",closeAlbum);
-$("albumModal").addEventListener("click",e=>{if(e.target===$("albumModal"))closeAlbum();});
-$("nextPhoto").addEventListener("click",()=>{photoIndex=(photoIndex+1)%INVITE.galleryCaptions.length;renderPhoto();});
-$("prevPhoto").addEventListener("click",()=>{photoIndex=(photoIndex-1+INVITE.galleryCaptions.length)%INVITE.galleryCaptions.length;renderPhoto();});
-
-// Bilingual copy toggle. English mirrors the reference; Marathi copy is supplied for key invitation text.
-$("langToggle").addEventListener("click",()=>{
-  language=language==="en"?"mr":"en";
-  $("langToggle").textContent=language==="en"?"मराठी":"English";
-  document.documentElement.lang=language;
-  document.querySelectorAll("[data-en][data-mr]").forEach(el=>{
-    el.innerHTML=el.dataset[language];
+$("#languageSwitch").addEventListener("click", () => {
+  language = language === "en" ? "mr" : "en";
+  document.documentElement.lang = language === "en" ? "en" : "mr";
+  $$("[data-en][data-mr]").forEach(el => {
+    el.textContent = el.dataset[language];
   });
+  $("#languageSwitch").textContent = language === "en" ? "मराठी" : "English";
 });
+
+// Soft ambient sound is opt-in; no autoplay.
+let audioContext = null, oscillator = null, gain = null;
+$("#soundSwitch").addEventListener("click", async () => {
+  try {
+    if (oscillator) {
+      gain.gain.setTargetAtTime(0, audioContext.currentTime, .15);
+      oscillator.stop(audioContext.currentTime + .6);
+      oscillator = null;
+      $("#soundSwitch").classList.remove("active");
+      return;
+    }
+    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+    oscillator = audioContext.createOscillator();
+    gain = audioContext.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.value = 174.6;
+    gain.gain.value = 0.012;
+    oscillator.connect(gain).connect(audioContext.destination);
+    oscillator.start();
+    $("#soundSwitch").classList.add("active");
+  } catch(e) { console.warn("Audio is unavailable in this browser.", e); }
+});
+
+// Scratch-to-reveal card.
+const canvas = $("#scratchCanvas"), ctx = canvas.getContext("2d");
+let scratching = false, cleared = false;
+function paintScratch() {
+  const box = canvas.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(box.width * ratio);
+  canvas.height = Math.round(box.height * ratio);
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  const g = ctx.createLinearGradient(0,0,box.width,box.height);
+  g.addColorStop(0,"#f1dba5"); g.addColorStop(.45,"#b58a4d"); g.addColorStop(1,"#e8cd8d");
+  ctx.fillStyle = g; ctx.fillRect(0,0,box.width,box.height);
+  ctx.fillStyle = "rgba(82,45,55,.82)";
+  ctx.font = "italic 27px Georgia"; ctx.textAlign = "center";
+  ctx.fillText("Scratch here",box.width/2,box.height/2);
+  ctx.font = "12px Georgia"; ctx.fillText("✦  reveal our special day  ✦",box.width/2,box.height/2+25);
+}
+function scratch(e) {
+  if (!scratching || cleared) return;
+  const r = canvas.getBoundingClientRect();
+  const x = (e.clientX ?? e.touches?.[0]?.clientX) - r.left;
+  const y = (e.clientY ?? e.touches?.[0]?.clientY) - r.top;
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.beginPath(); ctx.arc(x,y,22,0,Math.PI*2); ctx.fill();
+  if (Math.random() < .08) {
+    const pixels = ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    let transparent = 0;
+    for(let i=3;i<pixels.length;i+=32) if(pixels[i] < 20) transparent++;
+    if(transparent > pixels.length/32*.42) {
+      cleared = true; canvas.style.transition = "opacity .7s"; canvas.style.opacity = "0";
+      setTimeout(()=>canvas.remove(),750);
+    }
+  }
+}
+canvas.addEventListener("pointerdown", e => { scratching=true; canvas.setPointerCapture(e.pointerId); scratch(e); });
+canvas.addEventListener("pointermove", scratch);
+["pointerup","pointercancel","pointerleave"].forEach(ev=>canvas.addEventListener(ev,()=>scratching=false));
+paintScratch(); window.addEventListener("resize",()=>{if(!cleared)paintScratch()});
+$("#revealedDate").textContent = WEDDING.revealedDate;
+$("#revealedYear").textContent = WEDDING.year;
+$("#eventDateText").textContent = WEDDING.dateLabel;
+
+// Countdown.
+function updateCountdown() {
+  if (!WEDDING.date) { ["days","hours","minutes","seconds"].forEach(id => $("#"+id).textContent = "—"); return; }
+  const diff = Math.max(0, new Date(WEDDING.date).getTime() - Date.now());
+  const vals = [
+    Math.floor(diff/86400000),
+    Math.floor(diff/3600000)%24,
+    Math.floor(diff/60000)%60,
+    Math.floor(diff/1000)%60
+  ];
+  ["days","hours","minutes","seconds"].forEach((id,i)=>$("#"+id).textContent=String(vals[i]).padStart(i===0?3:2,"0"));
+}
+updateCountdown(); setInterval(updateCountdown,1000);
+
+// Google Calendar event link.
+$("#calendarButton").addEventListener("click",()=>{
+  if (!WEDDING.date) { alert("Please add the confirmed wedding date and time in script.js first."); return; }
+  const start = new Date(WEDDING.date);
+  const end = new Date(start.getTime()+4*60*60*1000);
+  const fmt = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const url = new URL("https://calendar.google.com/calendar/render");
+  url.searchParams.set("action","TEMPLATE");
+  url.searchParams.set("text",WEDDING.calendarTitle);
+  url.searchParams.set("dates",`${fmt(start)}/${fmt(end)}`);
+  url.searchParams.set("location",WEDDING.calendarLocation);
+  window.open(url.toString(),"_blank","noopener");
+});
+
+// Before/after comparison slider.
+const range = $("#compareRange");
+function updateCompare() {
+  const v = range.value;
+  $(".after-image").style.clipPath = `inset(0 0 0 ${v}%)`;
+  $("#compareDivider").style.left = `${v}%`;
+}
+range.addEventListener("input",updateCompare); updateCompare();
+
+// Photo album page-turner. Replace these captions and image slots with your photographs.
+const album = [
+  ["he still looks at her like this","even the streetlights were jealous"],
+  ["her laugh, his favourite sound","forehead to forehead, always"],
+  ["warm hands, warmer hearts","and the sun stood still"],
+  ["home is right here","on top of the world, together"],
+  ["these hands, for a lifetime","my favourite place is next to you"]
+];
+let page = 0;
+function renderPage() {
+  const [a,b] = album[page];
+  $("#albumPhotos").innerHTML = `
+    <figure class="polaroid"><div class="album-photo photo-placeholder"><span>PHOTO ${String(page*2+1).padStart(2,"0")}</span><small>Add your photo</small></div><figcaption>${a}</figcaption></figure>
+    <figure class="polaroid"><div class="album-photo photo-placeholder"><span>PHOTO ${String(page*2+2).padStart(2,"0")}</span><small>Add your photo</small></div><figcaption>${b}</figcaption></figure>`;
+  $("#pageCounter").textContent = `${String(page+1).padStart(2,"0")} / 05`;
+  $("#albumPageText").textContent = `${page+1} / 5`;
+  $("#prevPage").disabled = page===0;
+  $("#nextPage").textContent = page===album.length-1 ? "Back to first ↺" : "Next page ›";
+  $("#albumPage").animate([{transform:"rotateY(-7deg)",opacity:.5},{transform:"rotateY(0)",opacity:1}],{duration:450,easing:"ease-out"});
+}
+$("#prevPage").addEventListener("click",()=>{if(page>0){page--;renderPage();}});
+$("#nextPage").addEventListener("click",()=>{page=(page+1)%album.length;renderPage();});
+renderPage();
+
+$("#mapLink").href = WEDDING.mapUrl;

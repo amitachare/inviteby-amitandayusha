@@ -1,195 +1,190 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4eee4">
-  <title>Amit & Ayusha — Wedding Invitation</title>
-  <meta name="description" content="A wedding invitation from Amit & Ayusha.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1b0712">
+  <title>Amit & Ayusha | शुभ विवाह</title>
+  <meta name="description" content="With love, Amit and Ayusha invite you to celebrate their wedding.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Marcellus&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="grain"></div>
-  <nav class="topbar">
-    <a class="monogram" href="#top">A<span>&</span>A</a>
-    <div class="nav-right">
-      <button class="lang-toggle" id="langToggle" type="button">मराठी</button>
-      <span class="nav-date" id="navDate">THE WEDDING INVITATION</span>
-    </div>
-  </nav>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="side-garland left" aria-hidden="true">
+    <span class="tassel"></span><div class="hanging-photos" id="leftGarland"></div>
+  </div>
+  <div class="side-garland right" aria-hidden="true">
+    <span class="tassel"></span><div class="hanging-photos" id="rightGarland"></div>
+  </div>
+  <button class="language-switch" id="languageSwitch" type="button" aria-label="Switch language">मराठी</button>
+  <button class="sound-switch" id="soundSwitch" type="button" aria-label="Toggle sound" title="Ambient sound">♫</button>
 
-  <main id="top">
-    <section class="intro-screen" id="intro">
-      <div class="intro-orbit orbit-one"></div><div class="intro-orbit orbit-two"></div>
-      <div class="letter-kicker" data-en="For you, a letter has arrived" data-mr="तुमच्यासाठी एक खास आमंत्रण आले आहे">For you, a letter has arrived</div>
-      <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open wedding invitation">
-        <div class="envelope-back"></div>
-        <div class="letter">
-          <div class="letter-top">A & A</div>
-          <div class="letter-script" data-en="To, Someone Special" data-mr="एका खास व्यक्तीसाठी">To, Someone Special</div>
-          <div class="letter-small" data-en="kindly open with a smile" data-mr="कृपया हसतमुखाने उघडा">kindly open with a smile</div>
-          <div class="letter-rule"></div>
-          <div class="letter-blessing">शुभ विवाह</div>
-          <div class="letter-couple">Amit <i>&</i> Ayusha</div>
-          <div class="letter-small" data-en="request the pleasure of your company" data-mr="आपल्या उपस्थितीची मनापासून अपेक्षा करतात">request the pleasure of your company</div>
-          <div class="letter-bottom">A ✦ A</div>
+  <main>
+    <!-- Opening invitation -->
+    <section class="opening-screen screen" id="opening">
+      <div class="opening-glow"></div>
+      <div class="envelope-wrap" id="envelopeWrap">
+        <div class="envelope-card">
+          <div class="envelope-topline">॥ श्री गणेशाय नमः ॥</div>
+          <div class="envelope-small" data-en="Rituals of love, a lifetime of togetherness" data-mr="प्रेमाचे बंध, आयुष्यभराची साथ">Rituals of love, a lifetime of togetherness</div>
+          <div class="envelope-names">Amit <span>&</span> Ayusha</div>
+          <div class="envelope-blessing" data-en="request the pleasure of your company" data-mr="आपली उपस्थिती आणि आशीर्वाद प्रार्थनीय">request the pleasure of your company</div>
+          <div class="envelope-rule"></div>
+          <div class="envelope-to" data-en="To, Someone Special" data-mr="प्रिय आप्तेष्ट">To, Someone Special</div>
+          <div class="envelope-open" data-en="kindly open with a smile" data-mr="हसतमुखाने उघडा">kindly open with a smile</div>
+          <div class="envelope-seal">शुभ<br>विवाह</div>
+          <button id="openInvitation" class="open-invite" type="button" data-en="Open invite" data-mr="आमंत्रण उघडा">Open invite</button>
         </div>
-        <div class="envelope-front"></div>
-        <div class="envelope-flap"></div>
-        <div class="wax-seal">A<span>&</span>A</div>
-      </div>
-      <p id="tapHint" class="tap-hint" data-en="Tap the envelope to open" data-mr="आमंत्रण उघडण्यासाठी पाकिटावर स्पर्श करा">Tap the envelope to open</p>
-      <button class="enter-button" id="enterButton" type="button" data-en="Step inside" data-mr="आत या">Step inside <span>↗</span></button>
-      <div class="intro-footer">AN INVITATION, JUST FOR YOU</div>
-    </section>
-
-    <section class="hero section-pad" id="hero">
-      <div class="hero-ornament">✳</div>
-      <p class="eyebrow" data-en="शुभ विवाह" data-mr="शुभ विवाह">शुभ विवाह</p>
-      <h1>Amit <em>&</em><br>Ayusha</h1>
-      <p class="hero-sub" data-en="are getting married" data-mr="विवाहबंधनात अडकत आहेत">are getting married</p>
-      <div class="hero-flourish">❧ ❧ ❧</div>
-      <a href="#welcome" class="scroll-cue"><span data-en="Scroll" data-mr="पुढे पाहा">Scroll</span><b>↓</b></a>
-      <div class="hero-side-note">A NEW CHAPTER · 2026</div>
-    </section>
-
-    <section class="welcome section-pad" id="welcome">
-      <div class="section-index">01 / THE INVITATION</div>
-      <div class="welcome-copy">
-        <p class="eyebrow" data-en="With joy in our hearts" data-mr="आनंदाने आणि प्रेमाने">With joy in our hearts</p>
-        <h2 data-en="we invite you to share in the wedding celebration of" data-mr="आमच्या विवाहसोहळ्याच्या आनंदात सहभागी होण्यासाठी आपणास सस्नेह आमंत्रित करीत आहोत">we invite you to share in the wedding celebration of</h2>
-        <div class="script-name">Amit <span>&</span> Ayusha</div>
-        <p class="body-copy" data-en="Come bless the couple, celebrate with our families and make memories that will stay with us forever. It simply wouldn’t feel complete without you." data-mr="या मंगल प्रसंगी नवदांपत्याला आशीर्वाद द्या, आमच्या कुटुंबांसोबत आनंद साजरा करा आणि सुंदर आठवणींचा भाग व्हा. आपल्या उपस्थितीशिवाय हा सोहळा अपूर्ण राहील.">Come bless the couple, celebrate with our families and make memories that will stay with us forever. It simply wouldn’t feel complete without you.</p>
-        <p class="gold-note" data-en="The date is hidden just below, under a little gold." data-mr="लग्नाची तारीख खाली सोनेरी आवरणाखाली लपलेली आहे.">The date is hidden just below, under a little gold.</p>
-      </div>
-      <div class="family-line">
-        <div><small>THE GROOM</small><b>Chi. Amit Kehsav Achare</b><span>Son of Mr. Keshav Achare & Mrs. Kanta Achare</span></div>
-        <div class="family-amp">&</div>
-        <div><small>THE BRIDE</small><b>Chi. Sau. Ka. Ayusha Ramchandra Mohite</b><span>Daughter of Mr. Ramchandra Mohite & Mrs. Manisha Mohite</span></div>
+        <p class="tap-hint" data-en="Tap the envelope to open" data-mr="आमंत्रण उघडण्यासाठी स्पर्श करा">Tap the envelope to open</p>
       </div>
     </section>
 
-    <section class="date-section section-pad" id="date">
-      <div class="section-index">02 / SAVE THE DATE</div>
-      <p class="eyebrow" data-en="A little something to reveal" data-mr="एक खास गोष्ट उलगडण्यासाठी">A little something to reveal</p>
-      <h2 data-en="Save the date" data-mr="तारीख लक्षात ठेवा">Save the date</h2>
-      <div class="scratch-frame">
-        <div class="date-under">
-          <span class="date-day" id="dateDay">YOUR WEDDING DATE</span>
-          <strong id="dateFull">Add your wedding date</strong>
-          <span class="date-time" id="dateTime">Muhurta time to be announced</span>
+    <!-- Main invitation -->
+    <section class="hero section-frame" id="hero">
+      <div class="hero-ornament top-ornament">✦　❀　✦</div>
+      <div class="hero-photo-frame photo-slot" data-photo="hero">
+        <div class="photo-placeholder"><span>AMIT</span><i>&</i><span>AYUSHA</span><small>Add your couple photo</small></div>
+      </div>
+      <p class="eyebrow" data-en="With the blessings of our Kuldevata" data-mr="कुलदैवताच्या कृपाशीर्वादाने">With the blessings of our Kuldevata</p>
+      <p class="ganesh-line">॥ श्री गणेश प्रसन्न ॥</p>
+      <h1 class="wedding-title">शुभ विवाह</h1>
+      <div class="couple-names"><span>Amit</span><b>&</b><span>Ayusha</span></div>
+      <p class="hero-subtitle" data-en="are getting married" data-mr="विवाहबंधनात अडकत आहेत">are getting married</p>
+      <div class="date-teaser" data-en="The date is waiting inside" data-mr="शुभदिनाची आतुरतेने वाट पाहत आहोत">The date is waiting inside</div>
+      <a class="gold-link" href="#welcome" data-en="Step inside ↓" data-mr="पुढे चला ↓">Step inside ↓</a>
+      <div class="hero-bottom-ornament">❧ ❧ ❧</div>
+    </section>
+
+    <section class="welcome section-frame" id="welcome">
+      <div class="section-kicker">01 · OUR INVITATION</div>
+      <h2 data-en="With joy in our hearts" data-mr="आनंदाने आणि प्रेमाने">With joy in our hearts</h2>
+      <div class="fine-rule"><span>✦</span></div>
+      <p class="invitation-copy" data-en="Together with our families, we invite you to join us as we begin a beautiful new chapter. Come bless the couple, celebrate our traditions and stay for a day filled with love, laughter and togetherness. It simply wouldn’t feel complete without you." data-mr="आमच्या कुटुंबीयांसह, आयुष्याच्या नव्या सुंदर प्रवासाची सुरुवात करताना आपणांस प्रेमपूर्वक आमंत्रित करीत आहोत. नवदांपत्याला आशीर्वाद द्या, मंगलमय सोहळ्याचा आनंद घ्या आणि प्रेम, हास्य व आपुलकीने भरलेल्या या दिवसाचे साक्षीदार व्हा. आपल्या उपस्थितीशिवाय हा सोहळा अपूर्णच राहील.">Together with our families, we invite you to join us as we begin a beautiful new chapter. Come bless the couple, celebrate our traditions and stay for a day filled with love, laughter and togetherness. It simply wouldn’t feel complete without you.</p>
+      <div class="family-names">
+        <div><small>GROOM'S FAMILY</small><strong>Chi. Amit Kehsav Achare</strong><span>Son of Mr. Keshav Achare & Mrs. Kanta Achare</span></div>
+        <i>✧</i>
+        <div><small>BRIDE'S FAMILY</small><strong>Chi. Sau. Ka. Ayusha Ramchandra Mohite</strong><span>Daughter of Mr. Ramchandra Mohite & Mrs. Manisha</span></div>
+      </div>
+    </section>
+
+    <section class="save-date section-frame" id="saveDate">
+      <div class="section-kicker">02 · MARK YOUR CALENDAR</div>
+      <h2 data-en="Save the date" data-mr="शुभदिनाची नोंद करा">Save the date</h2>
+      <div class="scratch-instruction" data-en="Scratch the gold with your finger" data-mr="तारखेवरील सोनेरी आवरण अलगद खरवडा">Scratch the gold with your finger</div>
+      <div class="scratch-card" id="scratchCard">
+        <div class="scratch-under">
+          <small>THE WEDDING DAY</small>
+          <strong id="revealedDate">Your special day</strong>
+          <span id="revealedYear">2027</span>
+          <em>✦ ✦ ✦</em>
         </div>
         <canvas id="scratchCanvas" aria-label="Scratch to reveal the wedding date"></canvas>
       </div>
-      <p class="scratch-hint" data-en="Scratch the gold with your finger" data-mr="तारीख पाहण्यासाठी बोटाने सोनेरी थर खरवडा">Scratch the gold with your finger</p>
-      <p class="countdown-label" data-en="until the wedding day" data-mr="लग्नसोहळ्यापर्यंत">until the wedding day</p>
+      <p class="scratch-caption" data-en="A little magic, just for you" data-mr="तुमच्यासाठी एक छोटीशी जादू">A little magic, just for you</p>
+      <div class="countdown-label" data-en="Until our new beginning" data-mr="आपल्या नव्या सुरुवातीपर्यंत">Until our new beginning</div>
       <div class="countdown" id="countdown">
-        <div><b id="days">00</b><span>days</span></div><i>:</i>
-        <div><b id="hours">00</b><span>hours</span></div><i>:</i>
-        <div><b id="minutes">00</b><span>minutes</span></div><i>:</i>
-        <div><b id="seconds">00</b><span>seconds</span></div>
+        <div><b id="days">000</b><span>days</span></div><div><b id="hours">00</b><span>hours</span></div><div><b id="minutes">00</b><span>minutes</span></div><div><b id="seconds">00</b><span>seconds</span></div>
       </div>
-      <a class="text-link" id="calendarLink" href="#" target="_blank" rel="noreferrer">＋ Add to Google Calendar</a>
+      <button class="gold-button" id="calendarButton" type="button">＋ Add to Google Calendar</button>
     </section>
 
-    <section class="then-now section-pad" id="thenNow">
-      <div class="section-index">03 / THEN & NOW</div>
-      <p class="eyebrow" data-en="Rehearsed, years ago" data-mr="कित्येक वर्षांपूर्वीची सुरुवात">Rehearsed, years ago</p>
-      <h2 data-en="A story written<br>long before today." data-mr="आजच्या खूप आधीपासून<br>लिहिली गेलेली एक गोष्ट.">A story written<br>long before today.</h2>
-      <p class="body-copy narrow" data-en="Long before the real wedding outfits, two little dreamers had their own idea of happily ever after. Drag the line to see the memories." data-mr="खऱ्या लग्नसोहळ्याच्या खूप आधी, दोन चिमुकल्यांच्या मनात आनंदी संसाराची स्वप्ने होती. आठवणी पाहण्यासाठी रेषा ओढा.">Long before the real wedding outfits, two little dreamers had their own idea of happily ever after. Drag the line to see the memories.</p>
-      <div class="compare" id="compare">
-        <div class="compare-placeholder compare-before"><span>THEN PHOTO<br><small>Replace with childhood photo</small></span></div>
-        <div id="compareAfter" class="compare-placeholder compare-after"><span>NOW PHOTO<br><small>Replace with recent couple photo</small></span></div>
-        <div class="compare-line" id="compareLine"><div>↔</div></div>
-        <input type="range" min="0" max="100" value="50" id="compareRange" aria-label="Compare then and now photos">
-        <div class="compare-label left">THEN</div><div class="compare-label right">NOW</div>
+    <section class="then-now section-frame" id="thenNow">
+      <div class="section-kicker">03 · A LITTLE THROWBACK</div>
+      <h2 data-en="Rehearsed, years ago" data-mr="कित्येक वर्षांपूर्वीची तालीम">Rehearsed, years ago</h2>
+      <p data-en="Long before the real nauvari and sherwani, two little dreamers posed for a photo. Drag the line to see how the story has unfolded." data-mr="खऱ्या नऊवारी आणि शेरवानीच्या कित्येक वर्षांपूर्वी, दोन चिमुकल्यांनी एकत्र फोटो काढला होता. ही सुंदर गोष्ट कशी खुलत गेली ते पाहा.">Long before the real nauvari and sherwani, two little dreamers posed for a photo. Drag the line to see how the story has unfolded.</p>
+      <div class="compare-frame" id="compareFrame">
+        <div class="compare-image before-image"><div class="photo-placeholder"><span>THEN</span><small>Add childhood photo</small></div></div>
+        <div class="compare-image after-image"><div class="photo-placeholder"><span>NOW</span><small>Add recent couple photo</small></div></div>
+        <div class="compare-divider" id="compareDivider"><span>↔</span></div>
+        <input type="range" id="compareRange" min="5" max="95" value="50" aria-label="Compare then and now">
       </div>
-      <p class="gold-note" data-en="Same two smiles, a beautiful new chapter." data-mr="तीच दोन हसू, आता एका सुंदर नव्या प्रवासाची सुरुवात.">Same two smiles, a beautiful new chapter.</p>
+      <div class="compare-labels"><span data-en="Little us" data-mr="लहानपणीचे आम्ही">Little us</span><span data-en="Us, today" data-mr="आजचे आम्ही">Us, today</span></div>
+      <p class="compare-note" data-en="Same two smiles, a few years later." data-mr="तीच दोन हसू, काही वर्षांनंतर.">Same two smiles, a few years later.</p>
     </section>
 
-    <section class="album-section section-pad" id="album">
-      <div class="section-index">04 / LITTLE MOMENTS</div>
-      <p class="eyebrow" data-en="Little moments" data-mr="छोट्या छोट्या आठवणी">Little moments</p>
-      <h2 data-en="A few pages<br>from our story." data-mr="आमच्या गोष्टीतील<br>काही सुंदर पाने.">A few pages<br>from our story.</h2>
-      <p class="body-copy narrow" data-en="Turn the pages through a few of our favourites." data-mr="आमच्या आवडत्या आठवणींची पाने उलटून पाहा.">Turn the pages through a few of our favourites.</p>
-      <div class="album-stack">
-        <div class="album-cover" id="albumCover">
-          <div class="cover-flower">✿</div>
+    <section class="moments-intro section-frame" id="moments">
+      <div class="section-kicker">04 · THE PHOTO ALBUM</div>
+      <h2 data-en="Little moments" data-mr="आठवणींचे क्षण">Little moments</h2>
+      <p data-en="Turn the pages through a few of our favourite memories." data-mr="आमच्या काही आवडत्या आठवणींची पाने उलटवा.">Turn the pages through a few of our favourite memories.</p>
+      <div class="album-teaser">to be continued…<small data-en="the next page, we’ll write with you" data-mr="पुढचे पान आपण सगळे मिळून लिहू">the next page, we’ll write with you</small></div>
+    </section>
+
+    <section class="album-section section-frame" id="album">
+      <div class="album-cover">
+        <div class="album-cover-inner">
           <small>AMIT & AYUSHA</small>
-          <strong>Our little<br>moments</strong>
-          <span>AN ALBUM OF US · 2026</span>
-          <button type="button" id="openAlbum">Open album ↗</button>
+          <div class="cover-monogram">A <i>&</i> A</div>
+          <h2>Little moments</h2>
+          <p>a few pages from our story,<br>before the next chapter begins</p>
+          <span>DATE TO BE ANNOUNCED</span>
         </div>
-        <div class="album-back">A & A</div>
       </div>
-      <p class="album-caption" data-en="to be continued…<br>the next page, we’ll write with you" data-mr="ही गोष्ट पुढे सुरू राहील…<br>पुढचे पान आपण सगळे मिळून लिहूया">to be continued…<br>the next page, we’ll write with you</p>
+      <div class="album-book">
+        <div class="album-page" id="albumPage">
+          <div class="album-page-heading"><span>OUR LITTLE MEMORIES</span><b id="pageCounter">01 / 05</b></div>
+          <div class="album-photos" id="albumPhotos">
+            <figure class="polaroid"><div class="album-photo photo-placeholder"><span>PHOTO 01</span><small>Add a favourite photo</small></div><figcaption>he still looks at her like this</figcaption></figure>
+            <figure class="polaroid"><div class="album-photo photo-placeholder"><span>PHOTO 02</span><small>Add a favourite photo</small></div><figcaption>even the streetlights were jealous</figcaption></figure>
+          </div>
+          <div class="album-page-footer">A LITTLE CHAPTER OF US</div>
+        </div>
+      </div>
+      <div class="album-controls"><button id="prevPage" type="button" disabled>‹</button><span id="albumPageText">1 / 5</span><button id="nextPage" type="button">Next page ›</button></div>
     </section>
 
-    <section class="celebration section-pad" id="celebration">
-      <div class="section-index">05 / THE CELEBRATION</div>
-      <p class="eyebrow" data-en="The celebration" data-mr="मंगल सोहळे">The celebration</p>
-      <h2 data-en="A day full<br>of love & rituals." data-mr="प्रेम, आनंद आणि<br>परंपरांनी भरलेला दिवस.">A day full<br>of love & rituals.</h2>
-      <p class="event-date" id="eventDate">WEDDING DATE TO BE ANNOUNCED</p>
+    <section class="journey-break">
+      <div class="journey-photo photo-placeholder"><span>ADD A WIDE COUPLE PHOTO</span></div>
+      <div class="journey-quote"><span>Hand in hand,</span><br>through every climb<br>and every sunrise.</div>
+    </section>
+
+    <section class="celebration section-frame" id="celebration">
+      <div class="section-kicker">05 · THE CELEBRATION</div>
+      <h2 data-en="The wedding festivities" data-mr="मंगलकार्याचे सोहळे">The wedding festivities</h2>
+      <p class="event-date" id="eventDateText">Sunday · 22 November 2027</p>
       <div class="event-grid">
         <article class="event-card">
-          <span class="event-no">01</span><small>GROOM'S SIDE</small><h3>Halad Chadavane</h3>
-          <p data-en="A joyful beginning with turmeric, blessings and family traditions." data-mr="हळद, आशीर्वाद आणि कौटुंबिक परंपरांनी मंगल सुरुवात.">A joyful beginning with turmeric, blessings and family traditions.</p>
-          <div class="event-meta"><b id="groomHaladDate">Date to be announced</b><span id="groomHaladVenue">Venue to be announced</span></div>
+          <div class="event-icon">❀</div><small>GROOM'S SIDE</small>
+          <h3 data-en="Halad Chadavane" data-mr="हळद चढवणे">Halad Chadavane</h3>
+          <p class="event-time">Time to be announced</p><p class="event-description" data-en="A joyful beginning with turmeric, blessings, music and family." data-mr="हळदीचा सुगंध, आशीर्वाद, संगीत आणि कुटुंबीयांच्या आनंदात मंगल सुरुवात.">A joyful beginning with turmeric, blessings, music and family.</p>
+          <p class="event-venue">Groom's family venue to be announced</p>
         </article>
         <article class="event-card">
-          <span class="event-no">02</span><small>BRIDE'S SIDE</small><h3>Halad Chadavane</h3>
-          <p data-en="A beautiful celebration filled with warmth, laughter and blessings." data-mr="आनंद, हसरे क्षण आणि आशीर्वादांनी भरलेला सुंदर सोहळा.">A beautiful celebration filled with warmth, laughter and blessings.</p>
-          <div class="event-meta"><b id="brideHaladDate">Date to be announced</b><span id="brideHaladVenue">Venue to be announced</span></div>
+          <div class="event-icon">❀</div><small>BRIDE'S SIDE</small>
+          <h3 data-en="Halad Chadavane" data-mr="हळद चढवणे">Halad Chadavane</h3>
+          <p class="event-time">Time to be announced</p><p class="event-description" data-en="A beautiful halad celebration filled with laughter and blessings." data-mr="हास्य, आनंद आणि आशीर्वादांनी भरलेला हळदीचा सुंदर सोहळा.">A beautiful halad celebration filled with laughter and blessings.</p>
+          <p class="event-venue">Bride's family venue to be announced</p>
         </article>
-        <article class="event-card event-card-wide">
-          <span class="event-no">03</span><small>THE WEDDING CEREMONY</small><h3>Lagna</h3>
-          <p data-en="The sacred antarpat, Mangalashtaka and Saptapadi — the beginning of forever." data-mr="मंगलमय अंतरपाट, मंगलाष्टके आणि सप्तपदी — आयुष्यभराच्या सहप्रवासाची सुरुवात.">The sacred antarpat, Mangalashtaka and Saptapadi — the beginning of forever.</p>
-          <div class="event-meta"><b id="weddingDateMeta">Muhurta to be announced</b><span id="weddingVenueMeta">Venue to be announced</span></div>
+        <article class="event-card wedding-event">
+          <div class="event-icon">✧</div><small>THE WEDDING CEREMONY</small>
+          <h3 data-en="Lagna" data-mr="लग्नसोहळा">Lagna</h3>
+          <p class="event-time">Muhurta: To be announced</p><p class="event-description" data-en="Witness the sacred Antarpat, Mangalashtaka and Saptapadi as two families become one." data-mr="अंतरपाट, मंगलाष्टके आणि सप्तपदीच्या पवित्र क्षणांचे साक्षीदार व्हा; दोन कुटुंबे एका नात्यात गुंफली जातील.">Witness the sacred Antarpat, Mangalashtaka and Saptapadi as two families become one.</p>
+          <p class="event-venue">Wedding venue to be announced</p>
         </article>
       </div>
     </section>
 
-    <section class="venue-section section-pad" id="venue">
-      <div class="section-index">06 / FIND THE VENUE</div>
-      <p class="eyebrow" data-en="Find the venue" data-mr="स्थळ">Find the venue</p>
-      <h2 data-en="We’ll meet<br>you there." data-mr="आपली भेट<br>तिथेच होईल.">We’ll meet<br>you there.</h2>
-      <div class="venue-card">
-        <div class="venue-art"><div class="venue-sun"></div><div class="venue-arch">✦</div><span>THE WEDDING VENUE</span></div>
-        <div class="venue-info">
-          <h3 id="venueName">Venue name to be announced</h3>
-          <p id="venueAddress">Add your wedding venue address in script.js</p>
-          <a class="text-link" id="mapsLink" href="#" target="_blank" rel="noreferrer">Open in Google Maps ↗</a>
-          <a class="text-link" id="directionsLink" href="#" target="_blank" rel="noreferrer">Get directions ↗</a>
-        </div>
+    <section class="venue section-frame" id="venue">
+      <div class="section-kicker">06 · FIND THE VENUE</div>
+      <h2 data-en="We’ll meet you there" data-mr="आपली भेट तिथेच होईल">We’ll meet you there</h2>
+      <div class="map-card">
+        <div class="map-art"><div class="map-road road-one"></div><div class="map-road road-two"></div><div class="map-pin">♥</div><span>THE WEDDING VENUE</span></div>
+        <div class="venue-details"><h3>Amit & Ayusha’s Wedding</h3><p>Venue details will be updated soon.</p><a id="mapLink" href="https://maps.google.com" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
       </div>
     </section>
 
-    <footer class="closing section-pad">
-      <div class="closing-flower">✿</div>
-      <p class="eyebrow" data-en="We can’t wait to celebrate with you" data-mr="आपल्यासोबत आनंद साजरा करण्याची आतुरतेने वाट पाहत आहोत">We can’t wait to celebrate with you</p>
-      <h2 data-en="Your presence<br>is our blessing." data-mr="आपली उपस्थिती<br>हाच आमच्यासाठी आशीर्वाद.">Your presence<br>is our blessing.</h2>
-      <p class="body-copy" data-en="Your presence is the only blessing we wish for." data-mr="आपली उपस्थिती आणि आशीर्वाद हीच आमची मनापासून इच्छा आहे.">Your presence is the only blessing we wish for.</p>
-      <div class="hosted">INVITED WITH LOVE BY</div>
-      <div class="host-names">Achare <i>&</i> Mohite Family</div>
-      <div class="closing-monogram">A <span>&</span> A</div>
-      <p class="closing-date" id="footerDate">AMIT & AYUSHA · WITH LOVE</p>
-    </footer>
+    <section class="closing section-frame" id="closing">
+      <div class="closing-ornament">✦ ❀ ✦</div>
+      <h2 data-en="We can’t wait to celebrate with you" data-mr="आपल्यासोबत आनंद साजरा करण्याची आम्ही आतुरतेने वाट पाहत आहोत">We can’t wait to celebrate with you</h2>
+      <p data-en="Your presence is the only blessing we wish for." data-mr="आपली उपस्थिती आणि आशीर्वाद हीच आमची अपेक्षा.">Your presence is the only blessing we wish for.</p>
+      <div class="closing-family"><span>INVITED WITH LOVE BY</span><strong>Achare & Mohite Family</strong></div>
+      <div class="closing-couple"><div class="closing-photo photo-placeholder"><span>ADD COUPLE PHOTO</span></div><div class="closing-names">Amit <i>&</i> Ayusha</div><small>SHUBH VIVAH · DATE TO BE ANNOUNCED</small></div>
+      <div class="closing-footer">॥ श्री गणेशाय नमः ॥</div>
+    </section>
   </main>
-
-  <div class="album-modal" id="albumModal" aria-hidden="true">
-    <button class="modal-close" id="closeAlbum" aria-label="Close album">×</button>
-    <div class="modal-book">
-      <div class="modal-page">
-        <span class="modal-count" id="modalCount">01 / 06</span>
-        <div class="photo-placeholder" id="photoPlaceholder">ADD YOUR PHOTO</div>
-        <p id="photoCaption">he still looks at her like this</p>
-        <div class="modal-controls"><button id="prevPhoto" type="button">←</button><button id="nextPhoto" type="button">→</button></div>
-      </div>
-    </div>
-  </div>
+  <footer>Made with love for Amit & Ayusha · <span>शुभ विवाह</span></footer>
   <script src="script.js"></script>
 </body>
 </html>
