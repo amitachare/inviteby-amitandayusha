@@ -1,41 +1,53 @@
-# Amit & Ayusha — Wedding Invitation Website
+# Amit & Ayusha — Wedding Invitation
 
-This is a responsive, bilingual wedding invitation website inspired by the supplied screen recording.
+A responsive, dependency-free wedding invitation website (plain HTML, CSS and JS).
 
-## Included interactions
-- Opening invitation/envelope transition
-- English / Marathi text toggle
-- Gold scratch-to-reveal date card
-- Live countdown
-- Google Calendar link
-- Draggable then/now comparison
-- Five-page photo album with next/previous controls
-- Halad events for both Groom and Bride sides
-- Lagna ceremony details including Antarpat, Mangalashtaka and Saptapadi
-- Venue/map link
-- No RSVP section
+**Lagna:** Sunday, 28 February 2027, 12:26 PM — Madhav Banquet Hall, Kalyan
+**Hosted by:** Achare & Mohite Family
 
-## Important: add your own photographs
-The reference recording contains another couple's photographs. They have intentionally NOT been reused. Replace the `.photo-placeholder` blocks with your own photos.
+## Features
+- Folded invitation card intro with falling petals ("Step inside")
+- Hero with animated names, rotating mandala and hanging photo garlands that grow as you scroll
+- Family details for the groom and the bride
+- Gold scratch-to-reveal date card with confetti
+- Live countdown, Add to Google Calendar and `.ics` download
+- Draggable Then / Now photo comparison
+- "Little moments" photo album with 3D page flips (buttons, swipe, arrow keys)
+- Functions & Muhurta: Halad Chadavane and Lagna (Antarpat, Mangalashtaka & Saptapadi)
+- Venue map card, Open in Google Maps, Get directions, Copy address
+- Ambient background music (generated in the browser, toggle button bottom-right)
+- `prefers-reduced-motion` support and mobile-first layout
 
-For example:
-```html
-<div class="photo-placeholder">
-  <img src="assets/amit-ayusha-hero.jpg" alt="Amit and Ayusha">
-</div>
+## Files
 ```
-Add this CSS:
-```css
-.photo-placeholder img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+index.html   page structure
+style.css    all styling
+script.js    behaviour + the CONFIG block at the top
+images/      sample photos (couple1.jpg … couple10.jpg, then.jpg, sunrise.jpg)
 ```
 
-## Update the real wedding date, muhurta, and venues
-Open `script.js` and edit the `WEDDING` object at the top. Replace:
-- `date` with the actual wedding date/time in ISO format
-- `dateLabel`, `revealedDate`, and `year`
-- `calendarLocation` and `mapUrl`
+## Customise
+Open `script.js` and edit the `CONFIG` block at the top:
 
-Then edit the three event cards in `index.html` to add exact Halad dates/times/venues and the Lagna muhurta and venue.
+- `eventStart` / `eventEnd` — muhurta date and time (ISO format, `+05:30` for IST)
+- `venue` / `address` — used for the map, directions, copy button and calendar
+- `halad.when` / `halad.venue` — fill in once the Halad Chadavane details are final
+- `photos` — paths to your images
 
-## Preview
-Open `index.html` in a browser. For GitHub Pages, upload all files and enable Pages from the repository settings.
+### Replacing the sample photos
+The files in `images/` are generated placeholders. Drop your own photos in with the **same file names** (portrait, about 4:5, JPG), or change the paths in `CONFIG.photos`.
+
+| File | Used for |
+|---|---|
+| `couple1.jpg` | hero arch photo, garlands, album |
+| `couple2.jpg` | closing monogram ring, garlands, album |
+| `couple3.jpg` | "Now" photo in the Then/Now slider |
+| `then.jpg` | "Then" photo (a childhood or older photo works well) |
+| `couple1–10.jpg` | garland medallions and the album pages |
+| `sunrise.jpg` | wide parallax banner (landscape, about 2:1) |
+
+Album captions are in `script.js` (the `CAPS` list inside the album section).
+
+## Run / deploy
+Open `index.html` in a browser. For GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.
+Google Fonts load from the internet; without it the page falls back to system serif fonts.
